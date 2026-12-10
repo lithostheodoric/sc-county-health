@@ -1,2 +1,5 @@
 # sc-county-health
-Chronic disease prevalence and access to healthcare in South Carolina's 46 counties. Analyzed with SQL and R
+Analyze the relationship between lack of health insurance and depression in adults with SQL across 46 South Carolina counties, comparing rural and urban areas.
+
+**Goal:** determine if uninsured, rural counties have more clinical depression on average, or if these cases are underdiagnosed
+Analyzed with SQL and Python
