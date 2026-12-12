@@ -22,10 +22,22 @@ SELECT LocationName AS [County], Data_Value AS [Percent]
 FROM places
 WHERE DataValueTypeID = 'AgeAdjPrv'
 	AND MeasureId = 'ACCESS2'
-ORDER BY Data_Value ASC LIMIT 10;
+ORDER BY Data_Value DESC LIMIT 10;
 
 -- measure averages for all 46 SC counties
 SELECT Short_Question_Text AS [Description], ROUND(AVG(Data_Value), 1) AS [Average], MeasureId AS [Measure] 
 FROM places
 WHERE DataValueTypeID = 'AgeAdjPrv'
 GROUP BY MeasureId;
+
+-- measure averages between metro and nonmetro counties
+SELECT FIPS, LocationID, MeasureID, Data_Value,
+CASE
+	WHEN RUCC_2023 <= 3 THEN 'Metro'
+	WHEN RUCC_2023 >= 4 THEN 'Nonmetro'
+END AS Status
+FROM rucc
+INNER JOIN places
+	ON rucc.FIPS = places.LocationID
+WHERE DataValueTypeID = 'AgeAdjPrv';
+	
