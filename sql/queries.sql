@@ -41,8 +41,23 @@ INNER JOIN places
 	ON rucc.FIPS = places.LocationID
 WHERE DataValueTypeID = 'AgeAdjPrv';
 	
--- display each county with value for each Measure
-SELECT LocationName
+-- display each county with value for each measure
+SELECT LocationName AS 'County',
+	MAX(CASE WHEN MeasureId = 'ACCESS2' THEN Data_Value ELSE 0 END) AS 'Lack of Insurance',
+ 	MAX(CASE WHEN MeasureId = 'DEPRESSION' THEN Data_Value ELSE 0 END) AS 'Depression',
+	MAX(CASE WHEN MeasureId = 'MHLTH' THEN Data_Value ELSE 0 END) AS 'Self-Reported Mental Distress'
 FROM places
-	SUM(CASE WHEN MeasureId = 'Obesity' THEN Data_Value) AS Obesity
-WHERE DataValueTypeID = 'AgeAdjPrv';	
+WHERE DataValueTypeID = 'AgeAdjPrv'
+GROUP BY LocationName;
+
+
+-- top 10 counties in South Carolina ordered by depression with self-reported mental distress
+SELECT LocationName AS 'County',
+	MAX(CASE WHEN MeasureId = 'SLEEP' THEN Data_Value ELSE 0 END) AS 'Lack of Sleep',
+	MAX(CASE WHEN MeasureId = 'MHLTH' THEN Data_Value ELSE 0 END) AS 'Self-Reported Mental Distress'
+FROM places
+WHERE DataValueTypeID = 'AgeAdjPrv'
+GROUP BY LocationName
+ORDER BY "Lack of Sleep" DESC
+LIMIT 10;	
+
