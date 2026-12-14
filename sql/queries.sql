@@ -41,3 +41,8 @@ INNER JOIN places
 	ON rucc.FIPS = places.LocationID
 WHERE DataValueTypeID = 'AgeAdjPrv';
 	
+-- display each county with value for each Measure
+SELECT LocationName
+FROM places
+	SUM(CASE WHEN MeasureId = 'Obesity' THEN Data_Value) AS Obesity
+WHERE DataValueTypeID = 'AgeAdjPrv';	
