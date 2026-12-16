@@ -51,7 +51,7 @@ WHERE DataValueTypeID = 'AgeAdjPrv'
 GROUP BY LocationName;
 
 
--- top 10 counties in South Carolina ordered by depression with self-reported mental distress
+-- top 10 counties in South Carolina ordered by lack of sleep with self-reported mental distress
 SELECT LocationName AS 'County',
 	MAX(CASE WHEN MeasureId = 'SLEEP' THEN Data_Value ELSE 0 END) AS 'Lack of Sleep',
 	MAX(CASE WHEN MeasureId = 'MHLTH' THEN Data_Value ELSE 0 END) AS 'Self-Reported Mental Distress'
