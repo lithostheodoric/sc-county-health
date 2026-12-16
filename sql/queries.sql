@@ -42,6 +42,7 @@ INNER JOIN places
 WHERE DataValueTypeID = 'AgeAdjPrv';
 	
 -- display each county with value for each measure
+CREATE VIEW IF NOT EXISTS county_wide AS
 SELECT LocationName AS 'County',
 	MAX(CASE WHEN MeasureId = 'ACCESS2' THEN Data_Value ELSE 0 END) AS 'Lack of Insurance',
  	MAX(CASE WHEN MeasureId = 'DEPRESSION' THEN Data_Value ELSE 0 END) AS 'Depression',
