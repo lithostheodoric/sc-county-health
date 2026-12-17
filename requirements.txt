@@ -4,3 +4,5 @@ seaborn
 jupyter
 pytest
 streamlit
+numpy
+scipy
