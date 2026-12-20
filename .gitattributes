@@ -1,0 +1,8 @@
+# Store text files with LF line endings in git, check out with the OS default
+* text=auto
+
+# Binary files: never touch line endings
+*.xlsx binary
+*.db binary
+*.png binary
+*.pbix binary

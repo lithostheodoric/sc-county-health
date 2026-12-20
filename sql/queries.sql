@@ -51,7 +51,6 @@ FROM places
 WHERE DataValueTypeID = 'AgeAdjPrv'
 GROUP BY LocationName;
 
-
 -- top 10 counties in South Carolina ordered by lack of sleep with self-reported mental distress
 SELECT LocationName AS 'County',
 	MAX(CASE WHEN MeasureId = 'SLEEP' THEN Data_Value ELSE 0 END) AS 'Lack of Sleep',
@@ -61,4 +60,3 @@ WHERE DataValueTypeID = 'AgeAdjPrv'
 GROUP BY LocationName
 ORDER BY "Lack of Sleep" DESC
 LIMIT 10;	
-
